@@ -1,11 +1,7 @@
-/* ==========================================================================
-   CSS Değişkenleri – Fantastik Tema
-   ========================================================================== */
-
 :root {
-  --primary:     #7c3aed;     /* mor */
+  --primary:     #7c3aed;    
   --primary-dark:#5b21b6;
-  --accent:      #f59e0b;     /* altın */
+  --accent:      #f59e0b;   
   --accent-glow: #fbbf24;
   --bg:          #0f0e17;
   --surface:     #1a1826;
@@ -18,7 +14,6 @@
   --transition:  all 0.35s ease;
 }
 
-/* Genel */
 * {
   margin: 0;
   padding: 0;
@@ -44,7 +39,6 @@ body {
   padding-inline: 1.5rem;
 }
 
-/* Font özelleştirmeleri */
 h1, h3, .logo {
   font-family: 'Cinzel Decorative', cursive;
 }
@@ -58,7 +52,6 @@ h1, h3, .logo {
   background-clip: text;
 }
 
-/* Header (Sticky) */
 .header {
   position: sticky;
   top: 0;
@@ -108,7 +101,6 @@ h1, h3, .logo {
   border-radius: 2px;
 }
 
-/* Hero */
 .hero {
   background: linear-gradient(135deg, #2e1065 0%, #1e1b4b 50%, #0f0e17 100%);
   padding: 10rem 0 7rem;
@@ -143,7 +135,6 @@ h1, h3, .logo {
   margin-inline: auto;
 }
 
-/* Butonlar */
 .btn {
   display: inline-block;
   padding: 1rem 2.2rem;
@@ -181,7 +172,6 @@ h1, h3, .logo {
   transform: translateY(-3px);
 }
 
-/* Filtre Satırı */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -240,7 +230,6 @@ h1, h3, .logo {
   box-shadow: 0 0 15px var(--primary);
 }
 
-/* Ürün Grid */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -270,7 +259,6 @@ h1, h3, .logo {
   filter: brightness(0.9) contrast(1.1);
 }
 
-/* Farklı eşya görsel efektleri */
 .rune     { background: linear-gradient(135deg, #6d28d9, #a855f7); }
 .crystal  { background: linear-gradient(45deg, #60a5fa, #c084fc); }
 .potion   { background: linear-gradient(to bottom, #fca5a5, #dc2626); }
@@ -304,7 +292,6 @@ h1, h3, .logo {
   text-shadow: 0 0 10px rgba(251,191,36,0.5);
 }
 
-/* Footer */
 .footer {
   background: #0c0b14;
   color: #c4b5fd;
@@ -325,7 +312,6 @@ h1, h3, .logo {
   text-shadow: 0 0 10px var(--accent);
 }
 
-/* Responsive */
 @media (max-width: 1023px) {
   .products-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -362,7 +348,6 @@ h1, h3, .logo {
   }
 }
 
-/* Erişilebilirlik */
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
@@ -373,4 +358,5 @@ h1, h3, .logo {
     transition: none !important;
     transform: none !important;
   }
+
 }
