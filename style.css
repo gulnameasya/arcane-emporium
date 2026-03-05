@@ -1,0 +1,376 @@
+/* ==========================================================================
+   CSS Değişkenleri – Fantastik Tema
+   ========================================================================== */
+
+:root {
+  --primary:     #7c3aed;     /* mor */
+  --primary-dark:#5b21b6;
+  --accent:      #f59e0b;     /* altın */
+  --accent-glow: #fbbf24;
+  --bg:          #0f0e17;
+  --surface:     #1a1826;
+  --text:        #e0d2fe;
+  --text-muted:  #a78bfa;
+  --muted:       #4c1d95;
+  --radius:      1.2rem;
+  --shadow-sm:   0 4px 15px rgba(124,58,237,0.15);
+  --shadow:      0 10px 30px rgba(124,58,237,0.25), 0 0 20px rgba(251,191,36,0.1);
+  --transition:  all 0.35s ease;
+}
+
+/* Genel */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'IM Fell English SC', serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 1.1rem;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(124,58,237,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(251,191,36,0.06) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* Font özelleştirmeleri */
+h1, h3, .logo {
+  font-family: 'Cinzel Decorative', cursive;
+}
+
+.logo {
+  font-size: 2.4rem;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Header (Sticky) */
+.header {
+  position: sticky;
+  top: 0;
+  background: rgba(26, 24, 38, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(124,58,237,0.3);
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 1.2rem;
+}
+
+.main-nav {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.active {
+  color: var(--accent-glow);
+  text-shadow: 0 0 12px var(--accent);
+}
+
+.nav-link.active {
+  position: relative;
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -0.4rem;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #2e1065 0%, #1e1b4b 50%, #0f0e17 100%);
+  padding: 10rem 0 7rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 20%, rgba(251,191,36,0.12), transparent 70%);
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-size: clamp(3.5rem, 9vw, 6rem);
+  margin-bottom: 1.2rem;
+  background: linear-gradient(90deg, #c4b5fd, #fbbf24, #c4b5fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 30px rgba(251,191,36,0.4);
+}
+
+.hero p {
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  max-width: 50ch;
+  margin-inline: auto;
+}
+
+/* Butonlar */
+.btn {
+  display: inline-block;
+  padding: 1rem 2.2rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  font-size: 1.1rem;
+}
+
+.btn-primary {
+  background: linear-gradient(45deg, var(--primary), #a855f7);
+  color: white;
+  box-shadow: 0 0 20px rgba(124,58,237,0.5);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 35px rgba(124,58,237,0.8), 0 0 60px rgba(251,191,36,0.3);
+  transform: scale(1.08) translateY(-4px);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: linear-gradient(45deg, #4c1d95, #6d28d9);
+  color: #e0d2fe;
+}
+
+.btn-secondary:hover {
+  box-shadow: 0 0 25px rgba(124,58,237,0.5);
+  transform: translateY(-3px);
+}
+
+/* Filtre Satırı */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 2rem 0;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1 1 300px;
+  padding: 0.9rem 1.5rem;
+  border: 1px solid rgba(124,58,237,0.4);
+  border-radius: var(--radius);
+  font-size: 1.1rem;
+  background: rgba(26,24,38,0.6);
+  color: var(--text);
+  transition: var(--transition);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(251,191,36,0.2);
+}
+
+.chip-group {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 0.6rem 1.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(124,58,237,0.4);
+  background: rgba(26,24,38,0.6);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.chip:hover {
+  background: rgba(124,58,237,0.2);
+  box-shadow: 0 0 20px rgba(124,58,237,0.4);
+}
+
+.chip.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  box-shadow: 0 0 15px var(--primary);
+}
+
+/* Ürün Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding: 2rem 0 5rem;
+}
+
+.product-card {
+  background: linear-gradient(145deg, #1e1b4b, #2e1065);
+  border: 1px solid rgba(124,58,237,0.4);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.product-card:hover {
+  transform: translateY(-12px) scale(1.04);
+  box-shadow: 0 20px 50px rgba(124,58,237,0.4), 0 0 40px rgba(251,191,36,0.25);
+  border-color: var(--accent-glow);
+}
+
+.product-image-placeholder {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.9) contrast(1.1);
+}
+
+/* Farklı eşya görsel efektleri */
+.rune     { background: linear-gradient(135deg, #6d28d9, #a855f7); }
+.crystal  { background: linear-gradient(45deg, #60a5fa, #c084fc); }
+.potion   { background: linear-gradient(to bottom, #fca5a5, #dc2626); }
+.amulet   { background: linear-gradient(135deg, #111827, #4b5563); }
+.scroll   { background: linear-gradient(45deg, #fef3c7, #d97706); }
+.ring     { background: radial-gradient(circle, #fbbf24, #b45309); }
+.cloak    { background: linear-gradient(to right, #1e293b, #0f172a); }
+.staff    { background: linear-gradient(135deg, #065f46, #10b981); }
+
+.product-info {
+  padding: 1.5rem;
+}
+
+.product-info h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.product-info p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+  min-height: 3em;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+  text-shadow: 0 0 10px rgba(251,191,36,0.5);
+}
+
+/* Footer */
+.footer {
+  background: #0c0b14;
+  color: #c4b5fd;
+  padding: 4rem 0 2.5rem;
+  text-align: center;
+  border-top: 1px solid rgba(124,58,237,0.3);
+}
+
+.footer-links a {
+  color: #a78bfa;
+  text-decoration: none;
+  margin: 0 1.5rem;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--accent);
+  text-shadow: 0 0 10px var(--accent);
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .main-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .hero {
+    padding: 7rem 0 5rem;
+  }
+
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+}
+
+/* Erişilebilirlik */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    transform: none !important;
+  }
+}
